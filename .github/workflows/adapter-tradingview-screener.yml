@@ -1,0 +1,25 @@
+name: Adapter – TradingView Screener
+
+on:
+  schedule:
+    - cron: '47 9,15 * * 1-5'   # 2× weekdays: ~09:47 UTC (EU open) + 15:47 UTC (US mid-session)
+  workflow_dispatch:
+
+jobs:
+  run:
+    if: ${{ github.event_name != 'schedule' || vars.DISCOVERY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm ci
+
+      - name: Run TradingView Screener adapter
+        run: node adapters/_run.js tradingview-screener
+        env:
+          DISCOVERY_BACKEND_URL: ${{ secrets.DISCOVERY_BACKEND_URL }}
+          DISCOVERY_SECRET: ${{ secrets.DISCOVERY_SECRET }}

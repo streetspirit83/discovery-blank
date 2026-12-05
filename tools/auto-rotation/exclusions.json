@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Ausgeschlossene Sub-Sektoren (TradingView-Feld industry = sub_sector am Titel). Gilt für alle Buckets: Treffer werden gelöscht und gesperrt (Tombstone), geschützte Titel (Stern/Auge/Alarm) nur im Bericht markiert. Namen exakt wie bei TradingView (Gross-/Kleinschreibung egal). Liste einfach ergänzen.",
+  "groups": {}
+}

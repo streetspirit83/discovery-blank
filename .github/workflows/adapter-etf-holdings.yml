@@ -1,0 +1,27 @@
+name: Adapter – ETF Holdings
+
+on:
+  schedule:
+    - cron: '37 7 * * 2'  # Tuesday ~07:37 UTC
+  workflow_dispatch:
+
+jobs:
+  run:
+    if: ${{ github.event_name != 'schedule' || vars.DISCOVERY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm ci
+
+      - name: Run ETF Holdings adapter
+        run: node adapters/_run.js etf-holdings
+        env:
+          DISCOVERY_BACKEND_URL: ${{ secrets.DISCOVERY_BACKEND_URL }}
+          DISCOVERY_SECRET: ${{ secrets.DISCOVERY_SECRET }}
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
